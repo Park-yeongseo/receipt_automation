@@ -11,8 +11,10 @@ class BaseConfig(BaseSettings):
     allowed: set = {"image/jpeg", "image/png", "image/webp"}
     max_size: int = 10 * 1024 * 1024
 
-    class config:
+    class Config:
         env_file_encoding = "utf-8"
+        env_file = ".env"
+        extra = 'ignore'
 
 
 settings = BaseConfig()

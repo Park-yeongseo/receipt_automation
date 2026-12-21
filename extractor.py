@@ -5,7 +5,7 @@ from openai import OpenAI
 
 from schemas import Receipt
 
-client = OpenAI()
+client = OpenAI(api_key=settings.openai_api_key)
 MODEL = settings.openai_model
 
 PROMPT = """한국 영수증 이미지에서 항목을 추출해.
@@ -26,6 +26,7 @@ def extract_receipt(image_bytes: bytes, content_type:str) -> Receipt:
                     {
                         "type": "input_image",
                         "image_url": f"data:{content_type};base64,{b64}",
+                        'detail':'high'
                     },
                 ],
             }

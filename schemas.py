@@ -31,7 +31,7 @@ class Item(BaseModel):
 class Receipt(BaseModel):
     """영수증에서 ai가 읽는 학목. 보이지 않는 값은 null 처리"""
 
-    store_mane: Optional[str] = Field(description="상호명")
+    store_name: Optional[str] = Field(description="상호명")
     business_number: Optional[str] = Field(description="공급자 사업자 등록번호")
     date: Optional[str] = Field(description="거래일, YYYY-MM-DD")
     total_amount: Optional[int] = Field(description="총액(원")
@@ -43,7 +43,7 @@ class Receipt(BaseModel):
     card_last4: Optional[str] = Field(description="카드 번호 끝 4자리")
     approval_number: Optional[str] = Field(description="승인번호")
     evidence_type: Optional[EvidenceType] = Field(description="증빙 종류")
-    category: Optional[Category] = Field(description="계정과목")
+    category: Category = Field(description="계정과목")
     items: list[Item] = Field(description="품목 목록")
 
 
